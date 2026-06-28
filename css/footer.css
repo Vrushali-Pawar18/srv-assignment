@@ -1,0 +1,80 @@
+/* ===========================================================
+   footer.css — purple footer, icon-left / text-right
+   =========================================================== */
+
+.footer {
+  background: linear-gradient(135deg, #3c2270 0%, #2a1559 55%, #1d0f44 100%);
+  color: rgba(255, 255, 255, .9);
+}
+.footer__inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 3rem) var(--gutter) clamp(1.5rem, 3vw, 2rem);
+  display: grid;
+  grid-template-columns: auto repeat(3, 1fr) auto;
+  gap: clamp(1.2rem, 3vw, 2.5rem);
+  align-items: start;
+}
+.footer__logo { width: clamp(64px, 8vw, 90px); border-radius: 8px; }
+
+/* Office / call columns: icon on the left, text on the right */
+.footer__col { display: flex; gap: .75rem; align-items: flex-start; }
+.footer__col--social { display: block; }
+
+.footer__icon {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--c-lav-card);
+  border: 1px solid var(--c-lav-card-2);
+  display: grid;
+  place-items: center;
+  color: var(--c-purple);
+}
+.footer__icon img { width: 22px; height: 22px; }
+.footer__icon--call svg { width: 20px; height: 20px; }
+
+.footer__body { min-width: 0; }
+.footer__title {
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--c-white);
+  margin-bottom: .4rem;
+}
+.footer__text { font-size: .85rem; font-style: normal; line-height: 1.6; color: rgba(255, 255, 255, .82); }
+.footer__link { color: rgba(255, 255, 255, .82); text-decoration: none; display: inline-block; padding: 2px 0; min-height: 24px; line-height: 20px; }
+.footer__link:hover { color: var(--c-gold); }
+
+.footer__social { display: flex; gap: .6rem; margin-top: .2rem; }
+.footer__social-link {
+  display: grid; place-items: center;
+  width: 40px; height: 40px;
+  border-radius: 11px;
+  background: var(--c-lav-card);
+  border: 1px solid var(--c-lav-card-2);
+  transition: transform .2s var(--ease), background .2s var(--ease);
+}
+.footer__social-link:hover { transform: translateY(-2px); background: #f3ecfd; }
+.footer__social-link img { width: 24px; height: 24px; }
+
+/* ---------- Separate copyright bar ---------- */
+.copyright {
+  background: #ffff;
+  padding: 1rem var(--gutter);
+}
+.copyright__text {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  text-align: center;
+  font-size: .8rem;
+  color: var(--c-black);
+}
+
+@media (max-width: 880px) {
+  .footer__inner { grid-template-columns: repeat(2, 1fr); }
+  .footer__brand { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .footer__inner { grid-template-columns: 1fr; }
+}

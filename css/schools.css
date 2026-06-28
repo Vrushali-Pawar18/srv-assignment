@@ -1,0 +1,53 @@
+/* ===========================================================
+   schools.css — continuous "sling" logo marquee, two rows
+   =========================================================== */
+
+.schools {
+  background: var(--c-white);
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2rem, 4vw, 3rem);
+}
+.schools .section-title { margin-bottom: clamp(1.2rem, 3vw, 2rem); }
+
+.schools__marquee {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(.75rem, 2vw, 1.25rem);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.schools__row {
+  display: flex;
+  width: max-content;
+}
+.schools__group {
+  display: flex;
+  flex: none;
+  gap: clamp(.75rem, 2vw, 1.5rem);
+  padding-left: clamp(.75rem, 2vw, 1.5rem);
+}
+
+/* Alternating directions */
+.schools__row--ltr { animation: slide-rtl 32s linear infinite; }
+.schools__row--rtl { animation: slide-ltr 32s linear infinite; }
+
+@keyframes slide-rtl { from { transform: translateX(0); }    to { transform: translateX(-50%); } }
+@keyframes slide-ltr { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+
+/* Pause on hover or keyboard focus */
+.schools__marquee:hover .schools__row,
+.schools__marquee:focus-within .schools__row { animation-play-state: paused; }
+
+.schools__item {
+  flex: none;
+  width: clamp(120px, 16vw, 190px);
+  aspect-ratio: 274 / 120;
+  display: grid;
+  place-items: center;
+  background: var(--c-white);
+  border: 1px solid #ececf2;
+  border-radius: 10px;
+  padding: .6rem 1rem;
+}
+.schools__item img { max-height: 100%; width: auto; object-fit: contain; }

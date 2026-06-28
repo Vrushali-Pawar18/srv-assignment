@@ -1,0 +1,55 @@
+/* ===========================================================
+   reviews.css — visitor review video thumbnails
+   (label + play button are baked into the artwork)
+   =========================================================== */
+
+.reviews {
+  background: var(--c-white);
+  padding: clamp(2.2rem, 5vw, 3.5rem) 0;
+}
+.reviews .section-title { margin-bottom: clamp(1.5rem, 3vw, 2.2rem); }
+
+.reviews__list {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--gutter) .5rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 2.2vw, 1.6rem);
+}
+.reviews__item { min-width: 0; }
+.reviews__card {
+  display: block;
+  width: 100%;
+  border: none;
+  padding: 0;
+  background: none;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(20, 10, 50, .16);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.reviews__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(20, 10, 50, .24);
+}
+.reviews__img {
+  width: 100%;
+  aspect-ratio: 418 / 290;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .reviews__list {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 72%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .reviews__list::-webkit-scrollbar { display: none; }
+  .reviews__item { scroll-snap-align: center; }
+}

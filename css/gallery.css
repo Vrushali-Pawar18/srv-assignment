@@ -1,0 +1,77 @@
+/* ===========================================================
+   gallery.css — curved (arc) panels in a horizontal slider
+   =========================================================== */
+
+.gallery {
+  background: var(--c-white);
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2.5rem, 5vw, 4rem);
+  overflow: hidden;
+}
+.gallery .section-title { margin-bottom: clamp(1.5rem, 3vw, 2.2rem); }
+.gallery__defs { position: absolute; width: 0; height: 0; }
+
+.gallery__slider {
+  position: relative;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 clamp(2.5rem, 5vw, 4rem);
+}
+
+.gallery__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 1rem) / 2.15);
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  align-items: center;
+  padding-bottom: .3rem;
+}
+.gallery__list::-webkit-scrollbar { display: none; }
+
+.gallery__item {
+  scroll-snap-align: center;
+  min-width: 0;
+  overflow: visible;
+}
+.gallery__item img {
+  width: 100%;
+  aspect-ratio: 852 / 520;
+  object-fit: cover;
+  display: block;
+}
+
+/* Curved edges via scalable SVG clip-paths (alternating direction) */
+.gallery__item--a img { clip-path: url(#galArcA); }
+.gallery__item--b img { clip-path: url(#galArcB); }
+
+/* Arrow controls */
+.gallery__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--c-navy);
+  background: var(--c-white);
+  color: var(--c-navy);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 14px rgba(20, 10, 50, .2);
+  transition: background .2s var(--ease), color .2s var(--ease);
+}
+.gallery__arrow:hover { background: var(--c-navy); color: var(--c-white); }
+.gallery__arrow--prev { left: 0; }
+.gallery__arrow--next { right: 0; }
+
+@media (max-width: 760px) {
+  .gallery__slider { padding: 0 var(--gutter); }
+  .gallery__list { grid-auto-columns: 88%; }
+  .gallery__item img { aspect-ratio: 852 / 560; clip-path: none; border-radius: 14px; }
+  .gallery__arrow { width: 38px; height: 38px; }
+}

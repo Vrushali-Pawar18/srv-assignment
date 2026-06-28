@@ -1,0 +1,45 @@
+/* ===========================================================
+   preschedule.css — lavender appointment band
+   =========================================================== */
+
+.preschedule {
+  position: relative;
+  background:
+    linear-gradient(90deg, var(--c-lav) 0%, var(--c-lav) 36%, rgba(226, 200, 255, .35) 50%, transparent 60%),
+    url("../assets/images/preschedule-bg.png") no-repeat right center / cover;
+  min-height: clamp(280px, 26vw, 360px);
+  display: flex;
+  align-items: center;
+}
+.preschedule__panel {
+  max-width: var(--maxw);
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--gutter);
+}
+.preschedule__eyebrow {
+  font-style: italic;
+  color: var(--c-purple);
+  font-weight: 600;
+  margin-bottom: .4rem;
+}
+.preschedule__title {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1rem + 2.4vw, 2.6rem);
+  color: var(--c-ink);
+  line-height: 1.12;
+}
+.preschedule__note {
+  font-style: italic;
+  color: var(--c-purple);
+  margin: .5rem 0 1.2rem;
+}
+
+@media (max-width: 760px) {
+  .preschedule {
+    background:
+      linear-gradient(180deg, var(--c-lav) 0%, rgba(226, 200, 255, .7) 55%, rgba(226, 200, 255, .25) 100%),
+      url("../assets/images/preschedule-bg.png") no-repeat center / cover;
+  }
+}

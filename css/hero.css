@@ -1,0 +1,181 @@
+/* ===========================================================
+   hero.css — dual-axis hero slider, intro, enquiry form
+   =========================================================== */
+
+.hero {
+  background:
+    radial-gradient(120% 120% at 85% 40%, rgba(96, 45, 150, .55), transparent 60%),
+    linear-gradient(100deg, var(--c-navy) 0%, var(--c-navy) 22%, var(--c-purple) 100%);
+  color: var(--c-white);
+  overflow: hidden;
+}
+
+.hero__inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3vw, 3rem) var(--gutter) clamp(2rem, 4vw, 3.5rem);
+  display: grid;
+  grid-template-columns: 1fr 1.05fr .9fr;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  align-items: start;
+}
+
+/* ---------- Intro ---------- */
+.hero__eyebrow {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.2rem, 1rem + 1vw, 1.7rem);
+  color: var(--c-gold);
+}
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 1.2rem + 3.4vw, 3.4rem);
+  line-height: 1.05;
+  color: var(--c-gold);
+}
+.hero__subtitle {
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-size: clamp(.8rem, .7rem + .4vw, 1rem);
+  margin-top: .35rem;
+  color: var(--c-white);
+}
+
+.hero__table {
+  margin-top: clamp(1.2rem, 2.5vw, 2rem);
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  max-width: 360px;
+  border: 1.5px solid var(--c-gold-2);
+  border-radius: 14px;
+  overflow: hidden;
+  font-size: .82rem;
+}
+.hero__table th,
+.hero__table td {
+  text-align: left;
+  padding: .55rem .85rem;
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(240, 207, 147, .35);
+}
+.hero__table tr:last-child th,
+.hero__table tr:last-child td { border-bottom: none; }
+.hero__table th {
+  background: var(--c-gold);
+  color: var(--c-navy);
+  font-weight: 600;
+  width: 52%;
+}
+.hero__table td { color: var(--c-white); }
+.hero__venue { display: block; font-weight: 700; }
+.hero__venue-sub { display: block; font-weight: 500; font-size: .76rem; }
+.hero__date { display: block; font-weight: 700; }
+.hero__time { display: block; font-size: .74rem; color: rgba(255, 255, 255, .8); }
+
+/* ---------- Children gallery (3 vertical-scroll columns) ---------- */
+.hero__gallery {
+  align-self: center;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(.5rem, 1.2vw, 1rem);
+  height: clamp(300px, 38vw, 440px);
+}
+
+/* Each column scrolls vertically and continuously inside an identical
+   box, so all three strips begin and end at the same height. */
+.pill-col {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+.pill-col__track {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  animation: col-up 24s linear infinite;
+}
+/* Photos are staggered by phase, not by moving the box:
+   columns 1 & 3 run in parallel; column 2 (middle) sits a little lower. */
+.pill-col--up .pill-col__track   { animation-delay: -3s; }
+.pill-col--down .pill-col__track { animation-delay: 0s; }
+
+/* translateY(-50%) is seamless because the image set is duplicated and
+   every capsule carries an equal bottom margin (so half the track == one set). */
+@keyframes col-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+
+/* Capsule */
+.pill {
+  flex: 0 0 auto;
+  display: block;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, .06);
+  aspect-ratio: 202 / 300;
+  margin-bottom: clamp(.5rem, 1.2vw, 1rem);
+}
+.pill img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Enquiry form ---------- */
+.enquire {
+  background: #391760;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: var(--radius);
+  padding: 0.4rem clamp(1.1rem, 2vw, 1.6rem) clamp(1.1rem, 2vw, 1.6rem);
+  backdrop-filter: blur(4px);
+  margin-top : 30px;
+}
+.enquire__title {
+  font-weight: 600;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: var(--c-white);
+}
+.enquire__field { margin-bottom: .7rem; }
+.enquire__input {
+  width: 100%;
+  font: inherit;
+  color: var(--c-white);
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 8px;
+  padding: .7rem .85rem;
+}
+.enquire__input::placeholder { color: rgba(255, 255, 255, .7); }
+.enquire__input:focus-visible {
+  outline: 2px solid var(--c-gold);
+  background: rgba(255, 255, 255, .2);
+}
+.enquire__input--area { resize: vertical; min-height: 64px; }
+.enquire__input[aria-invalid="true"] { border-color: #ff9d9d; }
+.enquire__status {
+  min-height: 1.1em;
+  font-size: .82rem;
+  color: var(--c-gold);
+  margin-bottom: .4rem;
+}
+.enquire .button--submit { 
+  padding: 0px;
+  border-radius: 0px;
+  height: 32px;
+  text-align: center;
+  align-items: center;
+ }
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 1024px) {
+  .hero__inner { grid-template-columns: 1fr 1fr; }
+  .hero__gallery { grid-column: 1 / -1; order: 3; max-width: 560px; margin: 0 auto; width: 100%; }
+  .hero__enquire { order: 2; }
+}
+
+@media (max-width: 720px) {
+  .hero__inner { grid-template-columns: 1fr; }
+  .hero__intro { 
+    order: 1; 
+  }
+  .hero__gallery { order: 2; max-width: 420px; }
+  .hero__enquire { order: 3; }
+  .hero__table { max-width: 100%; }
+}

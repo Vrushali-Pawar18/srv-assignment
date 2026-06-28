@@ -1,0 +1,54 @@
+/* ===========================================================
+   video.css — event video banner (chalkboard style)
+   =========================================================== */
+
+.video {
+  background:
+    radial-gradient(120% 140% at 50% 40%, #3a3a3a 0%, #1d1d1d 60%, #111 100%);
+  color: var(--c-white);
+}
+.video__inner {
+  position: relative;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  min-height: clamp(280px, 34vw, 420px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: clamp(2rem, 5vw, 4rem) var(--gutter);
+  text-align: center;
+}
+.video__badge {
+  width: clamp(120px, 16vw, 180px);
+  height: auto;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .5));
+}
+.video__meta { font-weight: 600; color: rgba(255, 255, 255, .55); }
+.video__meta--date { font-size: clamp(1.1rem, 1rem + 1vw, 1.7rem); margin-top: .5rem; }
+.video__meta--place { font-size: clamp(1rem, .9rem + .6vw, 1.4rem); }
+
+.video__play {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(1rem, 3vw, 1.8rem);
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  background: none;
+  border: none;
+  color: var(--c-white);
+  font-weight: 500;
+}
+.video__play-icon {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .15);
+  border: 1px solid rgba(255, 255, 255, .5);
+  display: grid;
+  place-items: center;
+  font-size: .8rem;
+  transition: background .2s var(--ease), transform .2s var(--ease);
+}
+.video__play:hover .video__play-icon { background: rgba(255, 255, 255, .3); transform: scale(1.08); }

@@ -1,0 +1,69 @@
+/* ===========================================================
+   attractions.css — other attractions for parents & kids
+   =========================================================== */
+
+.attractions {
+  background: linear-gradient(120deg, #efe6fb 0%, #f7f3fc 45%, var(--c-white) 100%);
+  padding: clamp(2rem, 5vw, 4rem) 0;
+}
+.attractions__inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+
+/* Collage and award star sit side by side (no overlap) */
+.attractions__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.5rem, 2vw, 1.5rem);
+}
+.attractions__collage {
+  width: clamp(190px, 26vw, 320px);
+  height: auto;
+  flex: 0 1 auto;
+}
+.attractions__star {
+  width: clamp(110px, 14vw, 170px);
+  height: auto;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, .15));
+}
+
+.attractions__title {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1rem + 2.2vw, 2.4rem);
+  color: #20154f;
+  line-height: 1.18;
+  margin-bottom: 1.2rem;
+}
+.attractions__tabs { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.2rem; }
+.attractions__tab {
+  border: 1.5px solid var(--c-navy);
+  background: var(--c-white);
+  color: var(--c-navy);
+  border-radius: 8px;
+  padding: .6rem 1.1rem;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  transition: background .2s var(--ease), color .2s var(--ease);
+}
+.attractions__tab--active,
+.attractions__tab[aria-selected="true"] { background: var(--c-navy); color: var(--c-white); }
+
+.attractions__subtitle { font-size: 1.1rem; font-weight: 600; color: var(--c-ink); margin-bottom: .4rem; }
+.attractions__text { color: var(--c-ink-soft); max-width: 46ch; margin-bottom: 1.3rem; }
+
+@media (max-width: 760px) {
+  .attractions__inner { grid-template-columns: 1fr; }
+  .attractions__media { order: 1; }
+  .attractions__body { order: 2; }
+}

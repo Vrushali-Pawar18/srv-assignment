@@ -1,0 +1,79 @@
+/* ===========================================================
+   header.css — sticky header that restyles on scroll
+   =========================================================== */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--c-white);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .06);
+  transition: background .3s var(--ease), box-shadow .3s var(--ease);
+}
+
+.header__inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: .5rem var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.header__brand { display: inline-flex; line-height: 0; }
+
+.header__logo {
+  width: clamp(58px, 8vw, 78px);
+  height: auto;
+  transition: width .3s var(--ease);
+}
+
+.header__cta { flex: none; }
+
+/* Top state: register button is a bordered split button */
+.header .button--register {
+  border: 1.5px solid var(--c-navy);
+  border-radius: 8px;
+}
+
+/* ---------- Scrolled state ---------- */
+.header--scrolled {
+  background: rgba(36, 16, 74, .92);
+  -webkit-backdrop-filter: blur(8px);
+          backdrop-filter: blur(8px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .25);
+}
+.header--scrolled .header__logo { width: clamp(50px, 6.5vw, 64px); }
+
+/* Register becomes a white pill: label + circular arrow on the right */
+.header--scrolled .button--register {
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: .4rem;
+  background: var(--c-white);
+  border-color: var(--c-white);
+  border-radius: 999px;
+  padding: .28rem .35rem .28rem 1rem;
+}
+.header--scrolled .button--register .button__label {
+  background: transparent;
+  color: var(--c-navy);
+  text-transform: none;
+  padding: 0;
+  font-size: .9rem;
+}
+.header--scrolled .button--register .button__icon {
+  background: var(--c-navy);
+  color: var(--c-white);
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+}
+.header--scrolled .button--register:hover { background: var(--c-gold); }
+.header--scrolled .button--register:hover .button__label { color: var(--c-navy); }
+
+@media (max-width: 420px) {
+  .header__cta .button__label { padding-left: .8rem; padding-right: .8rem; font-size: .72rem; }
+}

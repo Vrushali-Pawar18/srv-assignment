@@ -1,0 +1,77 @@
+/* ===========================================================
+   must-visit.css — purple band, horizontal highlight slider
+   =========================================================== */
+
+.must-visit {
+  position: relative;
+  background: var(--c-purple-deep);
+  color: var(--c-white);
+  padding: clamp(2.2rem, 5vw, 3.5rem) 0 clamp(3rem, 6vw, 4.5rem);
+  border-bottom-left-radius: 50% 60px;
+  border-bottom-right-radius: 50% 60px;
+}
+.must-visit .section-title { margin-bottom: clamp(1.5rem, 3vw, 2.2rem); }
+
+.must-visit__slider {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.must-visit__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: clamp(.8rem, 1.6vw, 1.2rem);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: .5rem;
+  scroll-padding-left: var(--gutter);
+}
+.must-visit__list::-webkit-scrollbar { display: none; }
+
+.must-visit__card {
+  scroll-snap-align: start;
+  min-width: 0;
+  background: var(--c-lav-card);
+  color: var(--c-ink);
+  border-radius: var(--radius);
+  padding: 1.3rem 1.2rem 1.5rem;
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.must-visit__card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .18);
+}
+.must-visit__icon { width: 44px; height: 44px; margin-bottom: .8rem; }
+.must-visit__heading { font-size: 1rem; font-weight: 600; margin-bottom: .5rem; line-height: 1.25; }
+.must-visit__text { font-size: .85rem; color: var(--c-ink-soft); }
+
+.must-visit__controls {
+  display: flex;
+  justify-content: center;
+  gap: .8rem;
+  margin-top: 1.4rem;
+}
+.must-visit__arrow {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, .55);
+  background: rgba(255, 255, 255, .1);
+  color: var(--c-white);
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  transition: background .2s var(--ease), transform .2s var(--ease);
+}
+.must-visit__arrow:hover { background: rgba(255, 255, 255, .25); }
+.must-visit__arrow--solid { background: var(--c-white); color: var(--c-purple-deep); border-color: var(--c-white); }
+.must-visit__arrow--solid:hover { background: var(--c-gold); }
+
+/* Show exactly 4 cards per view on desktop; rest reveal on scroll */
+@media (min-width: 900px) {
+  .must-visit__list { grid-auto-columns: calc((100% - 3 * 1.2rem) / 4); }
+}
+@media (max-width: 899px) { .must-visit__list { grid-auto-columns: calc((100% - 1.2rem) / 2); } }
+@media (max-width: 540px)  { .must-visit__list { grid-auto-columns: 84%; } }

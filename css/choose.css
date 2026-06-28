@@ -1,0 +1,110 @@
+/* ===========================================================
+   choose.css — wide card slider (4 visible, 5th slides in)
+   =========================================================== */
+
+.choose {
+  background: var(--c-white);
+  padding: clamp(2rem, 4vw, 3rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+}
+.choose .section-title { margin-bottom: clamp(1.5rem, 3vw, 2.2rem); }
+
+.choose__slider {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(2.5rem, 5vw, 4rem);
+}
+
+.choose__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * 1.1rem) / 4);
+  gap: 1.1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: .4rem;
+}
+.choose__list::-webkit-scrollbar { display: none; }
+
+.choose__card {
+  scroll-snap-align: start;
+  min-width: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(20, 10, 50, .1);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+}
+.choose__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 34px rgba(20, 10, 50, .18);
+}
+.choose__img {
+  width: 100%;
+  aspect-ratio: 420 / 406;
+  object-fit: cover;
+}
+
+/* Caption overlay (cards without baked-in text) — sized to match the
+   baked-in text on the photo cards */
+.choose__card--overlay { position: relative; }
+.choose__caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 1.3rem 1rem 1.1rem;
+  color: var(--c-white);
+  background: linear-gradient(to top, rgba(10, 6, 24, .9) 12%, rgba(10, 6, 24, .55) 55%, transparent 100%);
+}
+.choose__title { font-size: .55rem; font-weight: 400; line-height: 1.25; margin-bottom: .3rem; }
+.choose__desc  { font-size: .5rem; font-weight: 200; line-height: 1.4; color: rgba(255, 255, 255, .9); }
+
+/* Arrow controls */
+.choose__arrow {
+  position: absolute;
+  top: calc(50% - .2rem);
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--c-navy);
+  background: var(--c-white);
+  color: var(--c-navy);
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  box-shadow: 0 4px 14px rgba(20, 10, 50, .18);
+  transition: background .2s var(--ease), color .2s var(--ease);
+}
+.choose__arrow:hover { background: var(--c-navy); color: var(--c-white); }
+.choose__arrow--prev { left: 0; }
+.choose__arrow--next { right: 0; }
+
+.choose__dots { display: none; }
+
+/* ---------- Mobile: one-and-a-bit cards, dots instead of arrows ---------- */
+@media (max-width: 760px) {
+  .choose__slider { padding: 0 var(--gutter); }
+  .choose__list { grid-auto-columns: 80%; }
+  .choose__arrow { display: none; }
+  .choose__dots {
+    display: flex;
+    justify-content: center;
+    gap: .45rem;
+    margin-top: 1rem;
+  }
+  .choose__dot {
+    width: 24px; height: 24px;
+    padding: 0; border: none; background: none;
+    display: grid; place-items: center;
+  }
+  .choose__dot::before {
+    content: "";
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--c-lav-card-2);
+    transition: background .2s var(--ease), transform .2s var(--ease);
+  }
+  .choose__dot[aria-selected="true"]::before { background: var(--c-purple); transform: scale(1.35); }
+}
